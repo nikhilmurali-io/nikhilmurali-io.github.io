@@ -211,9 +211,19 @@
   .job ul li::marker{color:var(--accent)}
 
   /* Projects */
+  .proj-jumps{display:flex;flex-wrap:wrap;gap:9px;margin:-8px 0 24px}
+  .proj-jumps a{
+    min-height:44px;padding:10px 18px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(148,184,220,.06);color:var(--muted);
+    border:1px solid var(--line);font-weight:700;font-size:14.5px;text-decoration:none;
+  }
+  .proj-jumps a:hover,.proj-jumps a:focus-visible{color:var(--text);border-color:var(--line-strong)}
+  .proj-jumps a svg{width:15px;height:15px;color:var(--accent);flex:none}
   .proj-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch}
   @media(max-width:880px){.proj-grid{grid-template-columns:1fr}}
-  .proj{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .proj{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;scroll-margin-top:84px}
+  .proj:target{border-color:var(--line-strong);box-shadow:0 0 0 1px var(--line-strong)}
   .proj h3{margin:0 0 8px;font-size:19px;display:flex;gap:11px;align-items:center}
   .proj h3 svg{width:21px;height:21px;color:var(--accent);flex:none}
   .proj p{color:var(--muted);margin:0 0 18px;font-size:15.5px}
@@ -328,7 +338,7 @@
   footer a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 2px;display:inline-block}
   footer a:hover{color:var(--text)}
   @media print{
-    header,.filters,.cta-row{display:none}
+    header,.filters,.proj-jumps,.cta-row{display:none}
     body{background:#fff;color:#111}
   }
 </style>
@@ -576,8 +586,13 @@
   <section id="projects">
     <div class="sec-head"><span class="idx">04</span><h2>Projects &amp; Homelab</h2><span class="rule"></span></div>
     <p class="sec-sub">Hands-on practice in an isolated lab — the same investigation mindset I bring to customer cases, applied to systems I build and break myself.</p>
+    <nav class="proj-jumps" aria-label="Jump to a project">
+      <a href="#project-intune-entra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Endpoint Management · Intune &amp; Entra</a>
+      <a href="#project-soc-homelab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>SOC Homelab</a>
+      <a href="#project-linux-learning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Linux · Currently Learning</a>
+    </nav>
 
-    <article class="proj featured">
+    <article class="proj featured" id="project-intune-entra">
       <div class="featured-head">
         <h3>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:24px;height:24px;color:var(--accent);vertical-align:-3px;margin-right:6px"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9.5 9.5 2 2 3.5-3.5"/></svg>
@@ -660,7 +675,7 @@
     </article>
 
     <div class="proj-grid">
-      <article class="proj">
+      <article class="proj" id="project-soc-homelab">
         <h3>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
           SOC Homelab — Oracle VirtualBox
@@ -676,14 +691,14 @@
         </div>
       </article>
       <div class="proj-stack">
-        <article class="proj">
+        <article class="proj" id="project-ctf-labs">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg>
             CTF &amp; Security Labs
           </h3>
           <p style="margin-bottom:0">Hands-on capture-the-flag and lab exercises on <strong style="color:var(--text)">TryHackMe, CyberLab, and InfoSecLabs</strong> — building practical skills in investigation and defence.</p>
         </article>
-        <article class="proj">
+        <article class="proj" id="project-linux-learning">
           <h3>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/></svg>
             Currently Learning <span class="now-badge">IN PROGRESS</span>
