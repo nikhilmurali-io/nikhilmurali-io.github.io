@@ -211,12 +211,15 @@
       <h3>5 · Win32 app deployment — 7-Zip 26.06 <span class="status">DONE</span></h3>
       <p>Packaged 7-Zip 26.06 x64 with the Intune Win32 Content Prep Tool into an <code>.intunewin</code>, with silent install (<code>7z2606-x64.exe /S</code>), an uninstall command, System install behaviour, x64 / Windows 10 1607 requirements, and a file-exists detection rule for <code>C:\Program Files\7-Zip\7zFM.exe</code>. Assigned as <strong>Required</strong> to <code>LAB-IT-Users</code> and validated <strong>Installed</strong> in Managed Apps.</p>
     </div>
+
+    <div class="card">
+      <h3>6 · Conditional Access &amp; MFA <span class="status">DONE</span></h3>
+<p>Tested break-glass account in <code>LAB-CA-EmergencyAccess</code>; CA01 MFA for <code>LAB-IT-Users</code>, CA02 MFA for 14 administrator roles, and CA03 legacy-authentication blocking built in report-only mode, security defaults disabled, all three policies turned On, and enforced MFA for the test user validated in sign-in logs.</p>
+    </div>
   </section>
 
   <section aria-labelledby="evidence">
     
-<h3>6 · Conditional Access &amp; MFA <span class="status">DONE</span></h3>
-<p>Tested break-glass account in <code>LAB-CA-EmergencyAccess</code>; CA01 MFA for <code>LAB-IT-Users</code>, CA02 MFA for 14 administrator roles, and CA03 legacy-authentication blocking built in report-only mode, security defaults disabled, all three policies turned On, and enforced MFA for the test user validated in sign-in logs.</p>
 
 
 <h3>7 · Windows Autopilot <span class="status">DONE</span></h3>
