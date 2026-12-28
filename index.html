@@ -322,6 +322,24 @@
   .proj.featured>p{font-size:16px;max-width:82ch;margin:14px 0 0}
   .proj.featured>p strong{color:var(--text)}
   .proj.featured code{font-family:"JetBrains Mono",monospace;font-size:.88em;color:#bae6fd}
+
+  /* LAB-001 scannable intro + project index */
+  .lab-intro{font-size:16.5px;max-width:72ch}
+  .project-index{margin:26px 0 6px}
+  .project-index h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:0 0 6px;font-weight:800}
+  .project-index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .project-index li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-width:0}
+  .project-index .pnum{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--accent);flex:none;min-width:26px}
+  .project-index .ptitle{font-weight:700;font-size:15px;line-height:1.45}
+  .project-index .pmeta{margin-left:auto;text-align:right;color:var(--faint);font-size:12.5px;font-weight:600;white-space:nowrap;padding-left:10px}
+  .project-index .pmeta.pending{color:var(--amber)}
+  @media(max-width:760px){
+    .project-index ol{grid-template-columns:1fr}
+    .project-index li{padding:10px 0}
+  }
+  @media(max-width:420px){
+    .project-index .pmeta{white-space:normal}
+  }
   .validate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 4px}
   @media(max-width:820px){.validate{grid-template-columns:repeat(2,1fr)}}
   .validate div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(0,0,0,.28)}
@@ -941,41 +959,29 @@
         </h1>
         <span class="when">STARTED DEC 2026 · HANDS-ON LAB</span>
       </div>
-      <p>
+      <p class="lab-intro">
         A cloud-only endpoint management lab I built to practise modern device onboarding,
-        compliance, configuration, patching, and app deployment end to end. A Windows 11 Hyper-V
-        virtual machine (<code>LAB-WIN11-01</code>) was <strong>Microsoft Entra joined</strong> by a
-        licensed test user in a scoped security group, <strong>automatically enrolled into
-        Intune</strong>, corrected to Corporate ownership, and validated against policies I authored:
-        a compliance baseline (<code>WIN-Compliance-Baseline</code>), a Settings Catalog
-        configuration baseline (<code>WIN-Config-Baseline</code>), a Windows Update ring
-        (<code>WIN-Update-Ring-Baseline</code>), and a required Win32 deployment of 7-Zip.
-        <strong>Project 5 — Conditional Access and MFA — was completed on December 27, 2026</strong>:
-        I replaced Microsoft security defaults with three Conditional Access policies of my own,
-        rolled out in report-only mode first, with a tested break-glass emergency-access account
-        excluded from every policy.
-        <strong>Project 6 — Windows Autopilot — was also completed on December 27, 2026</strong>:
-        I registered a cloned VM (<code>LAB-WIN11-AP01</code>) by hardware hash, targeted it with a
-        group tag and dynamic device group, assigned a user-driven Entra-joined deployment
-        profile, reset it to OOBE, and signed in as Test User 01 — landing back in Intune as
-        <strong>Corporate and Compliant</strong>, with the compliance baseline at <strong>7/7</strong>
-        and 7-Zip <strong>Required / Installed</strong>.
-        <strong>Project 7 — PowerShell remediation — was completed on December 27, 2026</strong>:
-        when Intune Remediations turned out to need a Windows licence this lab does not own, I
-        pivoted to a <strong>platform PowerShell script</strong> (<code>WIN-Fix-PrintSpooler</code>)
-        running as SYSTEM that stopped and disabled the Print Spooler service — validated on the
-        device (<strong>Running/Automatic → Stopped/Disabled</strong>) and in Intune reporting
-        (<strong>Device Succeeded 1, User Succeeded 1, Error 0</strong>).
-        <strong>Project 8 — BitLocker and Microsoft Defender Antivirus (Dec 27–28, 2026)</strong>
-        added two Endpoint security baselines. The Defender policy
-        (<code>WIN-Defender-Antivirus-Baseline</code>) reported <strong>Succeeded 1, Error 0</strong>
-        with antivirus and real-time protection validated locally. The BitLocker policy
-        (<code>WIN-BitLocker-Baseline</code>) also reported <strong>Succeeded 1, Error 0</strong>,
-        with Secure Boot and virtual TPM 2.0 validated — but <strong>silent encryption had not
-        completed and no recovery key had escrowed</strong> by the end of the session, because
-        BitLocker-API <strong>Event 853</strong> kept reporting bootable CD/DVD media detection.
-        That blocker is documented honestly below rather than claimed as an encrypted device.
+        compliance, configuration, patching, and app deployment end to end — from Entra joining
+        and enrolling a Windows 11 VM in Intune through Conditional Access, Autopilot, and
+        PowerShell automation. Eight projects are documented below with screenshot evidence;
+        open any walkthrough for the full implementation detail. One honest caveat:
+        <strong>BitLocker silent encryption is still pending</strong> (Event 853, bootable-media
+        detection) — the policy is delivered, but the disk is not claimed as encrypted.
       </p>
+
+      <nav class="project-index" aria-label="LAB-001 project index">
+        <h2>Projects in this lab</h2>
+        <ol>
+          <li><span class="pnum">01</span><span class="ptitle">Entra ID foundation &amp; enrollment</span><span class="pmeta">Completed</span></li>
+          <li><span class="pnum">02</span><span class="ptitle">Compliance &amp; configuration baselines</span><span class="pmeta">Completed</span></li>
+          <li><span class="pnum">03</span><span class="ptitle">Windows Update ring</span><span class="pmeta">Completed</span></li>
+          <li><span class="pnum">04</span><span class="ptitle">Win32 app deployment (7-Zip)</span><span class="pmeta">Completed</span></li>
+          <li><span class="pnum">05</span><span class="ptitle">Conditional Access + MFA</span><span class="pmeta">Dec 27, 2026</span></li>
+          <li><span class="pnum">06</span><span class="ptitle">Windows Autopilot</span><span class="pmeta">Dec 27, 2026</span></li>
+          <li><span class="pnum">07</span><span class="ptitle">PowerShell remediation</span><span class="pmeta">Dec 27, 2026</span></li>
+          <li><span class="pnum">08</span><span class="ptitle">BitLocker &amp; Defender Antivirus</span><span class="pmeta pending">Encryption pending</span></li>
+        </ol>
+      </nav>
 
       <div class="validate" aria-label="Validation results">
         <div><b>1 <em>compliant</em></b><span>0 noncompliant · 7/7 compliance settings</span></div>
