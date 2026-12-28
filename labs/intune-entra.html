@@ -153,10 +153,6 @@
 
   <section aria-labelledby="overview">
     
-<h3>7 · Windows Autopilot DONE</h3>
-<p>Cloned VM registered by hardware hash with group tag <code>LAB-Autopilot</code> and dynamic group <code>LAB-Autopilot-Devices</code>; user-driven Entra-joined profile assigned, device reset to OOBE, test user signed in, Intune showed Corporate/Compliant, compliance baseline 7/7, and 7-Zip Required Installed.</p>
-<h3>8 · PowerShell remediation &amp; BitLocker/Defender DONE</h3>
-<p>PowerShell platform script deployed through Intune to detect and disable the Print Spooler service (validated Stopped/Disabled). Defender Antivirus and BitLocker endpoint-security policies succeeded in Intune with real-time protection on; BitLocker silent encryption and recovery-key escrow are honestly marked pending due to VM bootable-media detection (Event 853).</p>
 <h2 id="overview"><span class="idx">01</span>Overview</h2>
     <p class="sec-sub">I work in production support for endpoint protection products, and I built this lab to learn the Microsoft side of endpoint management the hands-on way: build it, break it, fix it, and document the evidence. Everything below was done in my own trial tenant and Hyper-V lab — honestly labelled as lab work, not production experience.</p>
     <div class="card">
@@ -221,6 +217,13 @@
     
 <h3>6 · Conditional Access &amp; MFA <span class="status">DONE</span></h3>
 <p>Tested break-glass account in <code>LAB-CA-EmergencyAccess</code>; CA01 MFA for <code>LAB-IT-Users</code>, CA02 MFA for 14 administrator roles, and CA03 legacy-authentication blocking built in report-only mode, security defaults disabled, all three policies turned On, and enforced MFA for the test user validated in sign-in logs.</p>
+
+
+<h3>7 · Windows Autopilot <span class="status">DONE</span></h3>
+<p>Cloned VM registered by hardware hash with group tag <code>LAB-Autopilot</code> and dynamic group <code>LAB-Autopilot-Devices</code>; user-driven Entra-joined profile assigned, device reset to OOBE, test user signed in, Intune showed Corporate/Compliant, compliance baseline 7/7, and 7-Zip Required Installed.</p>
+
+<h3>8 · PowerShell remediation &amp; BitLocker/Defender <span class="status">DONE</span></h3>
+<p>PowerShell platform script deployed through Intune to detect and disable the Print Spooler service (validated Stopped/Disabled). Defender Antivirus and BitLocker endpoint-security policies succeeded in Intune with real-time protection on; BitLocker silent encryption and recovery-key escrow are honestly marked pending due to VM bootable-media detection (Event 853).</p>
 
 <h2 id="evidence"><span class="idx">04</span>Evidence from the lab</h2>
     <p class="sec-sub">Tap a screenshot to enlarge · tenant identifiers (usernames, device ID, serial) redacted.</p>
