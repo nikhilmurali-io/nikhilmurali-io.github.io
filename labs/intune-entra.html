@@ -153,8 +153,6 @@
 
   <section aria-labelledby="overview">
     
-<h3>6 · Conditional Access &amp; MFA DONE</h3>
-<p>Tested break-glass account in <code>LAB-CA-EmergencyAccess</code>; CA01 MFA for <code>LAB-IT-Users</code>, CA02 MFA for 14 administrator roles, and CA03 legacy-authentication blocking built in report-only mode, security defaults disabled, all three policies turned On, and enforced MFA for the test user validated in sign-in logs.</p>
 <h3>7 · Windows Autopilot DONE</h3>
 <p>Cloned VM registered by hardware hash with group tag <code>LAB-Autopilot</code> and dynamic group <code>LAB-Autopilot-Devices</code>; user-driven Entra-joined profile assigned, device reset to OOBE, test user signed in, Intune showed Corporate/Compliant, compliance baseline 7/7, and 7-Zip Required Installed.</p>
 <h3>8 · PowerShell remediation &amp; BitLocker/Defender DONE</h3>
@@ -220,7 +218,11 @@
   </section>
 
   <section aria-labelledby="evidence">
-    <h2 id="evidence"><span class="idx">04</span>Evidence from the lab</h2>
+    
+<h3>6 · Conditional Access &amp; MFA <span class="status">DONE</span></h3>
+<p>Tested break-glass account in <code>LAB-CA-EmergencyAccess</code>; CA01 MFA for <code>LAB-IT-Users</code>, CA02 MFA for 14 administrator roles, and CA03 legacy-authentication blocking built in report-only mode, security defaults disabled, all three policies turned On, and enforced MFA for the test user validated in sign-in logs.</p>
+
+<h2 id="evidence"><span class="idx">04</span>Evidence from the lab</h2>
     <p class="sec-sub">Tap a screenshot to enlarge · tenant identifiers (usernames, device ID, serial) redacted.</p>
     <div class="shots">
       <figure class="shot">
